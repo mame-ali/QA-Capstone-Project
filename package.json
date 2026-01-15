@@ -1,0 +1,26 @@
+{
+  "name": "qa-capstone-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "install-deps": "npm install",
+    "cypress:open": "npx cypress open",
+    "cypress:run": "npx cypress run",
+    "test:headless": "npx cypress run --reporter mochawesome --reporter-options reportDir=cypress/reports,overwrite=false,html=false,json=true",
+    "report:merge": "npx mochawesome-merge cypress/reports/*.json > mochawesome.json && npx marge mochawesome.json -f report -o cypress/reports/html-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cypress": "^14.5.4",
+    "cypress-mochawesome-reporter": "^4.0.2",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.0",
+    "mochawesome-report-generator": "^6.3.2",
+    "xlsx": "^0.18.5"
+  }
+}
