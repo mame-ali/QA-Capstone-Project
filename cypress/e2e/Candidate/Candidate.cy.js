@@ -2,7 +2,7 @@
 import CandidatesPage from '../../Pages/CandidatePage/CandidatePage';
 import LoginPage from '../../Pages/LoginPage/LoginPage';
 
-describe('Recruitment - Candidates (SRS scenarios only)', () => {
+describe('Recruitment - Candidates', () => {
   const candidates = new CandidatesPage();
   const loginPage = new LoginPage();
   let candidateData;
@@ -24,7 +24,7 @@ describe('Recruitment - Candidates (SRS scenarios only)', () => {
 
 
 
-it('CAN_01 - Add New Candidate (Happy Path)', function () {
+it('CAN_01 - Add New Candidate', function () {
     candidates.openCandidatesMenu();
     candidates.clickAddCandidate();
   

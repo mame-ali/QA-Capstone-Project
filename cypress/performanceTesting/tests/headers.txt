@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Fri, 16 Jan 2026 22:53:09 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: orangehrm=v54anvpdooli488amdk3r7o50f; path=/; SameSite=noneweb; secure; HttpOnly; SameSite=Lax
+Cache-Control: no-cache, private
+Access-Control-Allow-Origin: in-app-marketing.orangehrm.com
+

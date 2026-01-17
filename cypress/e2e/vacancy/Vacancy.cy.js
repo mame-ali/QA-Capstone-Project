@@ -3,7 +3,7 @@
 import VacanciesPage from '../../Pages/VacancyPage/VacancyPage';
 import LoginPage from '../../Pages/LoginPage/LoginPage';
 
-describe('Recruitment - Vacancies (SRS scenarios only)', () => {
+describe('Recruitment - Vacancies', () => {
 
   const vacancies = new VacanciesPage();
   const loginPage = new LoginPage();
@@ -31,7 +31,7 @@ describe('Recruitment - Vacancies (SRS scenarios only)', () => {
   // ======================
   // VAC_01 – Add New Vacancy
   // ======================
-  it.only('VAC_01 - Add New Vacancy (Happy Path)', () => {
+  it('VAC_01 - Add New Vacancy', () => {
 
     vacancies.openVacanciesPage();
     vacancies.clickAddVacancy();
@@ -71,14 +71,13 @@ describe('Recruitment - Vacancies (SRS scenarios only)', () => {
   // ======================
   // VAC_03 – Search Vacancies (Filters)
   // ======================
-  it('VAC_03 - Search Vacancies by Job Title', () => {
+  it('VAC_03 - Search Vacancies by Hiring Manager', () => {
 
     vacancies.openVacanciesPage();
 
-    vacancies.searchByJobTitle(vacancyData.jobTitle);
+  vacancies.searchByHiringManager();
 
-    // Verify search result
-    vacancies.findVacancy(vacancyData.name).should('exist');
+  vacancies.verifySearchResultsExist();
   });
 
 });

@@ -1,0 +1,138 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-01-17T04:14:08.910Z",
+    "end": "2026-01-17T04:15:02.992Z",
+    "duration": 54082,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d0b48ce9-cf19-4047-a2d3-0b8360636057",
+      "title": "",
+      "fullFile": "cypress/e2e/vacancy/Vacancy.cy.js",
+      "file": "cypress/e2e/vacancy/Vacancy.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "3191e9bd-acc2-46c3-9ff2-3e6a633890b0",
+          "title": "Recruitment - Vacancies",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "VAC_01 - Add New Vacancy",
+              "fullTitle": "Recruitment - Vacancies VAC_01 - Add New Vacancy",
+              "timedOut": null,
+              "duration": 24205,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/vacancy/Vacancy.cy.js\"\n}",
+              "code": "vacancies.openVacanciesPage();\nvacancies.clickAddVacancy();\nvacancies.fillVacancyForm({\n  name: vacancyData.name,\n  jobTitle: vacancyData.jobTitle,\n  hiringManager: vacancyData.hiringManager,\n  positions: vacancyData.positions,\n  description: vacancyData.description\n});\nvacancies.saveVacancy();\n// Verify vacancy appears in list\n// vacancies.findVacancy(vacancyData.name).should('exist');\nvacancies.getConfirmationMessage().should('be.visible').and('contain.text', 'Edit Vacancy');",
+              "err": {},
+              "uuid": "0cbf4260-8e5f-4cb1-ac31-a78c59cfac9f",
+              "parentUUID": "3191e9bd-acc2-46c3-9ff2-3e6a633890b0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "VAC_02 - Mandatory Field Validation (Vacancy)",
+              "fullTitle": "Recruitment - Vacancies VAC_02 - Mandatory Field Validation (Vacancy)",
+              "timedOut": null,
+              "duration": 14887,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/vacancy/Vacancy.cy.js\"\n}",
+              "code": "vacancies.openVacanciesPage();\nvacancies.clickAddVacancy();\n// Do NOT fill mandatory fields\nvacancies.saveVacancy();\n// Assert required field validation appears\nvacancies.verifyMandatoryFieldValidation();",
+              "err": {},
+              "uuid": "61d51535-4d8b-4b56-8e68-4189c3be60bf",
+              "parentUUID": "3191e9bd-acc2-46c3-9ff2-3e6a633890b0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "VAC_03 - Search Vacancies by Hiring Manager",
+              "fullTitle": "Recruitment - Vacancies VAC_03 - Search Vacancies by Hiring Manager",
+              "timedOut": null,
+              "duration": 13051,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/vacancy/Vacancy.cy.js\"\n}",
+              "code": "vacancies.openVacanciesPage();\nvacancies.searchByHiringManager();\nvacancies.verifySearchResultsExist();",
+              "err": {},
+              "uuid": "5c8edb46-5d43-4e8c-89cf-42b6612a80f0",
+              "parentUUID": "3191e9bd-acc2-46c3-9ff2-3e6a633890b0",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "0cbf4260-8e5f-4cb1-ac31-a78c59cfac9f",
+            "61d51535-4d8b-4b56-8e68-4189c3be60bf",
+            "5c8edb46-5d43-4e8c-89cf-42b6612a80f0"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 52143,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}

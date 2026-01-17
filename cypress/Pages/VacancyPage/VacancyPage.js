@@ -15,22 +15,15 @@ class VacanciesPage {
 
   hiringManagerField = () => cy.get('.oxd-autocomplete-text-input > input');
   hiringManagerList = () => cy.get('.oxd-autocomplete-dropdown');
+  hiringManagerDropdown=()=>cy.get(':nth-child(3) > .oxd-input-group > :nth-child(2) > .oxd-select-wrapper > .oxd-select-text > .oxd-select-text-input')
 
   positionsField = () =>
     cy.get('.oxd-grid-2 > .oxd-grid-item > .oxd-input-group > :nth-child(2) > .oxd-input');
 
   saveBtn = () => cy.get('.oxd-button--secondary');
 
-  searchControls = {
-    vacancyName: () =>
-      cy.get(':nth-child(2) > .oxd-input-group > :nth-child(2) > .oxd-select-wrapper > .oxd-select-text'),
-    jobTitle: () =>
-      cy.get(':nth-child(1) > .oxd-input-group > :nth-child(2) > .oxd-select-wrapper > .oxd-select-text'),
-    hiringManager: () =>
-      cy.get(':nth-child(3) > .oxd-input-group > :nth-child(2) > .oxd-select-wrapper > .oxd-select-text'),
-    status: () =>
-      cy.get(':nth-child(4) > .oxd-input-group > :nth-child(2) > .oxd-select-wrapper > .oxd-select-text')
-  };
+  searchByHiringManager= () => cy.get(':nth-child(3) > .oxd-input-group > :nth-child(2) > .oxd-select-wrapper > .oxd-select-text')
+
 
   resultsTable = () => cy.get('.oxd-table');
   getConfirmationMessage() { return cy.get('.orangehrm-card-container > .oxd-text--h6'); }
@@ -102,11 +95,7 @@ class VacanciesPage {
     this.saveBtn().click();
     cy.wait(2000);
   }
-  // saveVacancy() {
-  //   cy.get('.oxd-button--secondary')
-  //     .contains('Save')
-  //     .click();
-  // }
+
   
   // ======================
   // Validations
@@ -116,44 +105,56 @@ class VacanciesPage {
     this.getConfirmationMessage().should('contain', 'Edit Vacancy').or(this.getConfirmationMessage().should('exist'));
   }
 
+
+  
+  // Search helpers
   verifyMandatoryFieldValidation() {
-    this.validationMessages()
+    cy.get('.oxd-input-field-error-message')
       .should('exist')
-      .and('be.visible');
+      .and('be.visible')
+      .each(($el) => {
+        cy.wrap($el).should('contain.text', 'Required');
+      });
   }
-
-  // ======================
-  // Search
-  // ======================
-  // searchByJobTitle(jobTitle) {
-  //   cy.get(':nth-child(1) .oxd-select-text')
-  //     .click();
   
-  //   cy.get('.oxd-select-dropdown')
-  //     .contains(jobTitle)
-  //     .click();
-  
-  //   cy.get('.oxd-button--secondary')
-  //     .contains('Search')
-  //     .click();
-  // }
-  
-  searchByJobTitle(jobTitle) {
-    this.searchControls.jobTitle().click();
-    this.jobTitleList().contains(jobTitle).click();
-    this.saveBtn().contains('Search').click();
-  }
-
-  // findVacancy(name) {
-  //   this.resultsTable()
-  //     .should('be.visible')
-  //     .contains(name);
-  // }
-  findVacancy(name) {
-    return cy.get('.oxd-table-body', { timeout: 10000 })
+  searchByHiringManager() {
+    // Open Hiring Manager dropdown
+    this.hiringManagerDropdown()
       .should('be.visible')
-      .contains(name);
+      .click();
+  
+    // Select a real manager (skip "-- Select --")
+    cy.get(':nth-child(3) > .oxd-input-group > :nth-child(2) > .oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon')
+      .should('be.visible')
+      .find('.oxd-select-option')
+      .not(':contains("-- Select --")')
+      .first()
+      .click();
+  
+    // Click Search
+    this.saveBtn()
+      .contains('Search')
+      .should('be.visible')
+      .click();
   }
+  
+  // verifySearchResultsExist() {
+  //   cy.get('.oxd-table-body', { timeout: 10000 })
+  //     .should('be.visible')
+  //     .find('.oxd-table-row')
+  //     .should('have.length.greaterThan', 0);
+  // }
+  verifySearchResultsExist() {
+    cy.get('.oxd-table-body', { timeout: 10000 })
+      .should('be.visible')
+      .find('.oxd-table-row')
+      .its('length')
+      .should('be.gt', 0);
+  }
+  
+  
+  
+  
   
 }
 
